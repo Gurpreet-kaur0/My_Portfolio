@@ -10,7 +10,7 @@
 <style>
 :root{
   --bg:#F4F7F7;--surface:#FFFFFF;--ink:#10242C;--muted:#4B6068;--line:#DCE4E6;
-  --rose:#C81E64;--rose-soft:#FCE7F0;--teal:#0B6E78;--teal-soft:#DDF1F2;--ring:#C81E64;
+  --rose:#C81E64;--rose-soft:#FCE7F0;--teal:#0B6E78;--teal-soft:#DDF1F2;--ring:#C81E64;--magenta:#8E0B52;
   --shadow:0 1px 2px rgba(16,36,44,.06),0 12px 32px -12px rgba(16,36,44,.18);
   --d:"Bricolage Grotesque","Trebuchet MS",system-ui,sans-serif;
   --b:"Instrument Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
@@ -19,7 +19,7 @@
 @media (prefers-color-scheme:dark){
   :root:not([data-theme="light"]){
     --bg:#0B171C;--surface:#122229;--ink:#EAF3F4;--muted:#9DB3B9;--line:#233840;
-    --rose:#FF5C9A;--rose-soft:#3A1727;--teal:#5CD0D9;--teal-soft:#10353A;--ring:#FF5C9A;
+    --rose:#FF5C9A;--rose-soft:#3A1727;--teal:#5CD0D9;--teal-soft:#10353A;--ring:#FF5C9A;--magenta:#C026D3;
     --shadow:0 1px 2px rgba(0,0,0,.4),0 12px 32px -12px rgba(0,0,0,.6);color-scheme:dark;
   }
 }
@@ -64,9 +64,17 @@ button{font:inherit;color:inherit;cursor:pointer}
 .ring:nth-of-type(2){animation-delay:1.3s}.ring:nth-of-type(3){animation-delay:2.6s}
 @keyframes pulse{0%{transform:scale(.1);opacity:.7}100%{transform:scale(1);opacity:0}}
 .grid-l{fill:none;stroke:var(--line);stroke-width:1}
-.me{fill:var(--rose)}
-.g{fill:var(--teal);cursor:pointer;transition:r .2s}
-.g:hover,.g:focus-visible{r:9}
+.me{fill:url(#coreGrad)}
+.orbit{transform-origin:200px 200px;animation:spin 50s linear infinite}
+.link{stroke:var(--line);stroke-width:1;stroke-dasharray:3 4}
+.counter{transform-origin:0 0;animation:spin-rev 50s linear infinite}
+.node-bg{cursor:pointer;transition:r .2s}
+.node-bg.teal{fill:var(--teal)}
+.node-bg.rose{fill:var(--rose)}
+.node-ic{font-size:13px;fill:#fff;text-anchor:middle;dominant-baseline:central;pointer-events:none;font-family:var(--b)}
+.node:hover .node-bg,.node:focus-visible .node-bg{r:18}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes spin-rev{to{transform:rotate(-360deg)}}
 .tip{position:absolute;left:50%;bottom:-14px;transform:translateX(-50%);background:var(--ink);color:var(--bg);font-size:13px;font-weight:500;
   padding:8px 14px;border-radius:999px;white-space:nowrap;box-shadow:var(--shadow)}
 
@@ -180,14 +188,31 @@ footer .btn.pri{background:var(--rose);border-color:var(--rose);color:#fff}
           <a class="btn" href="https://drive.google.com/uc?export=download&id=1UvZWbciYIe0xTQdVReoiPWWQq0mzlG2F" target="_blank" rel="noopener" download>Download resume</a>
         </div>
       </div>
-      <div class="radar" aria-label="Illustration: a user at the center with guardians nearby, as in the SafeHer app">
+      <div class="radar" aria-label="Illustration: a central sphere connected to three nodes representing design, code and AI">
         <svg viewBox="0 0 400 400" role="img" aria-hidden="false">
+          <defs>
+            <radialGradient id="coreGrad" cx="35%" cy="35%" r="75%">
+              <stop offset="0%" style="stop-color:var(--rose)"/>
+              <stop offset="100%" style="stop-color:var(--magenta)"/>
+            </radialGradient>
+          </defs>
           <circle class="grid-l" cx="200" cy="200" r="70"/><circle class="grid-l" cx="200" cy="200" r="130"/><circle class="grid-l" cx="200" cy="200" r="185"/>
           <circle class="ring" cx="200" cy="200" r="190"/><circle class="ring" cx="200" cy="200" r="190"/><circle class="ring" cx="200" cy="200" r="190"/>
+          <g class="orbit">
+            <line class="link" x1="200" y1="200" x2="285" y2="130"/>
+            <line class="link" x1="200" y1="200" x2="120" y2="260"/>
+            <line class="link" x1="200" y1="200" x2="300" y2="300"/>
+            <g class="node" tabindex="0" data-n="Figma" transform="translate(285,130)">
+              <g class="counter"><circle class="node-bg rose" r="16"/><text class="node-ic" y="1">✦</text></g>
+            </g>
+            <g class="node" tabindex="0" data-n="Code" transform="translate(120,260)">
+              <g class="counter"><circle class="node-bg teal" r="16"/><text class="node-ic" y="1">&lt;/&gt;</text></g>
+            </g>
+            <g class="node" tabindex="0" data-n="AI" transform="translate(300,300)">
+              <g class="counter"><circle class="node-bg rose" r="16"/><text class="node-ic" y="1">AI</text></g>
+            </g>
+          </g>
           <circle class="me" cx="200" cy="200" r="11"/>
-          <circle class="g" tabindex="0" cx="285" cy="130" r="7"/>
-          <circle class="g" tabindex="0" cx="120" cy="260" r="7"/>
-          <circle class="g" tabindex="0" cx="300" cy="300" r="7"/>
         </svg>
         <div class="tip" id="tip" role="status">Design meets development</div>
       </div>
@@ -293,9 +318,10 @@ $("list").addEventListener("keydown",function(e){
   var n=r[(i+(e.key==="ArrowDown"?1:-1)+r.length)%r.length];n.focus();n.click();$("list").querySelector('[data-id="'+cur+'"]').focus()});
 $("pane").addEventListener("click",function(e){var b=e.target.closest("[data-copy]");if(b)copy(b.dataset.copy,"Link copied")});
 $("theme").addEventListener("click",function(){var r=document.documentElement,d=r.dataset.theme?r.dataset.theme==="dark":matchMedia("(prefers-color-scheme:dark)").matches;r.dataset.theme=d?"light":"dark"});
-var TAGS=["Building digital experiences","Creative mind • Technical skills","Design meets development","Turning ideas into products","From concept to creation","Developer • Designer • Creator","Crafting digital solutions","Passion for design & technology"];
-[].forEach.call(document.querySelectorAll(".g"),function(g){
-  var s=function(){$("tip").textContent=TAGS[Math.floor(Math.random()*TAGS.length)]};
+var TAGS={Figma:["Creative mind • Technical skills","Passion for design & technology","Design meets development"],Code:["Building digital experiences","Crafting digital solutions","Developer • Designer • Creator"],AI:["Turning ideas into products","From concept to creation","Design meets development"]};
+[].forEach.call(document.querySelectorAll(".node"),function(g){
+  var t=TAGS[g.dataset.n]||["Design meets development"];
+  var s=function(){$("tip").textContent=t[Math.floor(Math.random()*t.length)]};
   g.addEventListener("mouseenter",s);g.addEventListener("focus",s);g.addEventListener("click",s)});
 var DF="https://drive.google.com/drive/folders/1-va-mE5rQ8RAdBZ4li-mujBz1igPIK9x?usp=sharing";
 var D=[{n:"Command Center",d:"Watch the Command Center demo."},{n:"SOS",d:"See the Evonzaa SOS safety app in use."},{n:"SafeHer",d:"See how SafeHer connects a user with guardians near her."}],di=0;
