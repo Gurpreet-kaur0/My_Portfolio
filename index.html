@@ -185,9 +185,9 @@ footer .btn.pri{background:var(--rose);border-color:var(--rose);color:#fff}
           <circle class="grid-l" cx="200" cy="200" r="70"/><circle class="grid-l" cx="200" cy="200" r="130"/><circle class="grid-l" cx="200" cy="200" r="185"/>
           <circle class="ring" cx="200" cy="200" r="190"/><circle class="ring" cx="200" cy="200" r="190"/><circle class="ring" cx="200" cy="200" r="190"/>
           <circle class="me" cx="200" cy="200" r="11"/>
-          <circle class="g" tabindex="0" data-n="Guardian 1 is 400 m away" cx="285" cy="130" r="7"/>
-          <circle class="g" tabindex="0" data-n="Guardian 2 is 250 m away" cx="120" cy="260" r="7"/>
-          <circle class="g" tabindex="0" data-n="Guardian 3 is 600 m away" cx="300" cy="300" r="7"/>
+          <circle class="g" tabindex="0" cx="285" cy="130" r="7"/>
+          <circle class="g" tabindex="0" cx="120" cy="260" r="7"/>
+          <circle class="g" tabindex="0" cx="300" cy="300" r="7"/>
         </svg>
         <div class="tip" id="tip" role="status">Design meets development</div>
       </div>
@@ -293,8 +293,9 @@ $("list").addEventListener("keydown",function(e){
   var n=r[(i+(e.key==="ArrowDown"?1:-1)+r.length)%r.length];n.focus();n.click();$("list").querySelector('[data-id="'+cur+'"]').focus()});
 $("pane").addEventListener("click",function(e){var b=e.target.closest("[data-copy]");if(b)copy(b.dataset.copy,"Link copied")});
 $("theme").addEventListener("click",function(){var r=document.documentElement,d=r.dataset.theme?r.dataset.theme==="dark":matchMedia("(prefers-color-scheme:dark)").matches;r.dataset.theme=d?"light":"dark"});
+var TAGS=["Building digital experiences","Creative mind • Technical skills","Design meets development","Turning ideas into products","From concept to creation","Developer • Designer • Creator","Crafting digital solutions","Passion for design & technology"];
 [].forEach.call(document.querySelectorAll(".g"),function(g){
-  var s=function(){$("tip").textContent=g.dataset.n};
+  var s=function(){$("tip").textContent=TAGS[Math.floor(Math.random()*TAGS.length)]};
   g.addEventListener("mouseenter",s);g.addEventListener("focus",s);g.addEventListener("click",s)});
 var DF="https://drive.google.com/drive/folders/1-va-mE5rQ8RAdBZ4li-mujBz1igPIK9x?usp=sharing";
 var D=[{n:"Command Center",d:"Watch the Command Center demo."},{n:"SOS",d:"See the Evonzaa SOS safety app in use."},{n:"SafeHer",d:"See how SafeHer connects a user with guardians near her."}],di=0;
